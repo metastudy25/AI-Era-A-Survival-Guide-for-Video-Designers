@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 시대, 영상 디자이너의 생존 전략</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a1a;
+    --ink-soft: #444;
+    --ink-muted: #888;
+    --paper: #faf9f6;
+    --paper-warm: #f3f0e8;
+    --accent: #c14b2a;
+    --accent-light: #f5ece8;
+    --accent-dark: #8c3218;
+    --gold: #b8952a;
+    --gold-light: #f7f2e3;
+    --blue-deep: #1e3a5f;
+    --blue-light: #e8eef6;
+    --border: #ddd9d0;
+    --serif: 'Noto Serif KR', Georgia, serif;
+    --sans: 'Noto Sans KR', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(193,75,42,0.25);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(193,75,42,0.15);
+  }
+  .hero-inner { max-width: 720px; margin: 0 auto; position: relative; }
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 600;
+    line-height: 1.25;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    max-width: 540px;
+    line-height: 1.8;
+  }
+  .hero-date {
+    margin-top: 36px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── INTRO ── */
+  .intro {
+    padding: 56px 0 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .intro p {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+  .intro p strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+  .section h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+  .section-lead {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    margin-bottom: 28px;
+  }
+
+  /* ── DETAIL CARDS ── */
+  .cards { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 3px 1fr;
+    gap: 0 16px;
+    align-items: start;
+  }
+  .card-bar {
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    margin-top: 3px;
+  }
+  .card-bar.accent { background: var(--accent); }
+  .card-bar.gold   { background: var(--gold); }
+  .card-bar.blue   { background: var(--blue-deep); }
+  .card-bar.green  { background: #3a7d5c; }
+  .card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+  .card p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+
+  /* ── CLAUDE OPINION BOX ── */
+  .opinion {
+    background: var(--paper-warm);
+    border: 1px solid #ddd4be;
+    border-radius: 6px;
+    padding: 22px 24px;
+    position: relative;
+  }
+  .opinion-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .opinion-label::before {
+    content: '';
+    display: inline-block;
+    width: 14px; height: 14px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+  .opinion p {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    font-style: italic;
+  }
+  .opinion p strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ── CONCLUSION ── */
+  .conclusion {
+    padding: 56px 0 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .conclusion h2 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .quote-block {
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    background: var(--accent-light);
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 24px;
+  }
+  .quote-block p {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.8;
+  }
+  .conclusion-body {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+  }
+
+  /* ── CLAUDE FINAL OPINION ── */
+  .final-opinion {
+    background: var(--blue-deep);
+    color: #fff;
+    padding: 48px 40px;
+    margin: 0 -24px;
+  }
+  .final-opinion-inner { max-width: 760px; margin: 0 auto; }
+  .final-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .final-opinion h2 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  .final-opinion p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+  .final-opinion p:last-child { margin-bottom: 0; }
+  .final-opinion strong {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 56px 24px 48px; }
+    .final-opinion { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">2026 직업 전환 리포트</p>
+    <h1>AI 시대,<br>영상 디자이너의<br><em>생존 전략</em></h1>
+    <p class="hero-sub">'작업자(Maker)'에서 '총괄 디렉터(Director)'로 — 지금 당장 바꿔야 할 4가지 방향과 Claude의 견해</p>
+    <p class="hero-date">2026년 · AI와 창작의 교차점에서</p>
+  </div>
+</section>
+
+<div class="page">
+
+  <!-- INTRO -->
+  <section class="intro">
+    <p>AI 영상 생성 모델(Sora, Runway 등)이 텍스트 몇 줄만으로 실사급 영상을 만들어내는 2026년, 영상 디자이너가 느끼는 위기감은 그 어느 분야보다 큽니다. 하지만 이것은 직업의 종말이 아닙니다. <strong>'작업(Labor)'에서 '기획 및 연출(Direction)'로</strong> 역할이 격상되는 대전환기입니다.</p>
+  </section>
+
+  <!-- SECTION 1 -->
+  <section class="section">
+    <p class="section-num">01 / 04</p>
+    <h2>'기능인(Maker)'에서 '총괄 디렉터(Director)'로의 전환</h2>
+    <p class="section-lead">프리미어·애프터이펙트 숙련도, 누끼 따기(로토스코핑), 렌더링 시간 단축 — 이 모든 것이 과거의 실력 기준이었습니다. 이제 이러한 단순 작업은 AI가 1초 만에 처리합니다.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-bar accent"></div>
+        <div>
+          <h3>연출력과 안목</h3>
+          <p>AI가 순식간에 만들어낸 수십 개의 소스 중, 어떤 컷이 시청자의 감정을 움직이고 브랜드 메시지에 부합하는지 골라내는 '눈(Eye)'이 가장 중요한 스펙이 됩니다.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-bar accent"></div>
+        <div>
+          <h3>맥락을 엮는 편집자</h3>
+          <p>개별 소스의 화려함보다, 전체 영상의 리듬·톤앤매너·기승전결을 통제하는 연출가적 마인드가 필수입니다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="opinion">
+      <p class="opinion-label">Claude의 견해</p>
+      <p>이 전환은 단순한 역할 변화가 아니라 <strong>가치 창출의 원천 자체가 이동하는 사건</strong>입니다. 산업혁명이 육체노동을 기계에 넘겼듯, AI 혁명은 반복적 디지털 노동을 기계에 넘기고 있습니다. 역사적으로 이러한 전환에서 도태된 것은 '장인'이 아니라 <strong>변화를 거부하고 낡은 기준에 집착한 사람</strong>들이었습니다. 디렉터의 눈은 수천 시간의 현장 경험에서 나옵니다. AI가 쏟아내는 소스를 감별하는 능력, 이것이야말로 AI가 복제할 수 없는 인간의 축적된 감각입니다.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="section">
+    <p class="section-num">02 / 04</p>
+    <h2>AI를 '보조 스태프'로 적극 고용하라</h2>
+    <p class="section-lead">AI를 경쟁자로 보고 피할 것이 아니라, 내 아이디어를 시각화해 주는 가장 빠르고 저렴한 외주 제작사로 활용해야 합니다.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-bar gold"></div>
+        <div>
+          <h3>프롬프트 엔지니어링 능숙화</h3>
+          <p>원하는 카메라 앵글(드론 샷, 매크로 렌즈), 조명 질감, 피사체 동선을 정확한 텍스트로 지시해 최적 결과물을 뽑아내는 능력을 길러야 합니다.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-bar gold"></div>
+        <div>
+          <h3>하이브리드 워크플로우 구축</h3>
+          <p>레퍼런스 이미지 수집·스토리보드 스케치·배경음악 초안은 AI에게, 타이포그래피·프레임 타이밍·최종 색보정은 디자이너 본인이 집중합니다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="opinion">
+      <p class="opinion-label">Claude의 견해</p>
+      <p>저는 프롬프트 엔지니어링을 단순한 기술 스킬로 보지 않습니다. 이것은 <strong>시각적 언어를 언어적 언어로 번역하는 능력</strong>, 즉 일종의 이중 언어 구사력입니다. 뛰어난 영상 디자이너는 머릿속에 완성된 장면이 먼저 보입니다. 그 장면을 AI에게 정확히 전달하려면 영상 문법과 텍스트 문법을 동시에 다룰 줄 알아야 합니다. 이 능력을 갖춘 디자이너는 <strong>사실상 혼자서 소규모 제작사 수준의 아웃풋</strong>을 낼 수 있게 됩니다. 이는 단순한 생산성 향상이 아니라 디자이너의 시장 가치 자체를 재정의합니다.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="section">
+    <p class="section-num">03 / 04</p>
+    <h2>인간만의 고유 영역: '공감'과 '불완전성의 미학'</h2>
+    <p class="section-lead">AI는 기술적으로 완벽하고 매끄러운 영상을 끊임없이 쏟아내지만, 때로는 지나치게 인위적이고 기계적입니다. 바로 이 틈이 디자이너의 영역입니다.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-bar green"></div>
+        <div>
+          <h3>문화적 맥락과 밈(Meme)</h3>
+          <p>특정 세대가 열광하는 B급 감성, 문화적 뉘앙스의 유머 코드, 묘하게 시선을 끄는 엇박자 편집 — 고도로 학습된 AI조차 쉽게 흉내 내기 어려운 영역입니다.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-bar green"></div>
+        <div>
+          <h3>의도된 디테일</h3>
+          <p>기술적 완벽함보다 영상을 보는 사람의 '공감'이 중요합니다. 영상 속 따뜻한 휴머니즘과 브랜드 철학을 녹여내는 것은 여전히 사람의 몫입니다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="opinion">
+      <p class="opinion-label">Claude의 견해</p>
+      <p>AI가 만든 영상이 '완벽하지만 차갑다'는 느낌을 주는 이유는 명확합니다. <strong>AI는 과거의 패턴을 통계적으로 최적화하지만, 지금 이 순간의 문화적 온도를 피부로 느끼지 못합니다.</strong> 2024년의 밈이 2026년에 왜 식상하게 느껴지는지, 어떤 엇박자가 '세련된 B급'이고 어떤 것이 그냥 '조잡한지' — 이 경계를 아는 것은 시대 속에 살고 있는 인간만의 특권입니다. 흥미롭게도 저는 이것이 <strong>영상 디자이너의 가장 오래 지속될 경쟁 우위</strong>라고 생각합니다. 문화는 빠르게 변하고, AI의 학습 데이터는 항상 현재보다 과거에 치우쳐 있기 때문입니다.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="section">
+    <p class="section-num">04 / 04</p>
+    <h2>입체적 미디어(3D·XR)로의 무대 확장</h2>
+    <p class="section-lead">단순한 2D 평면 영상을 넘어, 시대가 새롭게 요구하는 포맷으로 시야를 넓혀야 합니다.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-bar blue"></div>
+        <div>
+          <h3>공간 컴퓨팅의 이해</h3>
+          <p>혼합현실(XR) 기기 대중화로 3차원 공간에서의 시각적 경험(UI/UX, 3D 에셋)을 디자인하는 능력이 폭발적 수요를 창출하고 있습니다. 언리얼 엔진 등 실시간 렌더링 엔진과의 결합을 주목해야 합니다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="opinion">
+      <p class="opinion-label">Claude의 견해</p>
+      <p>XR과 공간 컴퓨팅은 단순히 '새로운 화면'이 아닙니다. 이것은 <strong>영상 문법 자체의 재발명</strong>을 요구합니다. 평면 스크린에서 완성된 컷·편집·몽타주 이론이 3차원 공간에서는 완전히 다르게 작동합니다. 관객이 고개를 돌리고 이동할 수 있는 공간에서는 '카메라 앵글'이 의미를 잃고, '씬(Scene)의 설계' 자체가 편집을 대체합니다. 지금 이 언어를 익히는 디자이너는 <strong>플랫 스크린 시대의 첫 번째 영화감독들처럼</strong> 새로운 문법의 개척자가 될 것입니다. 이 전환의 타이밍은 지금입니다.</p>
+    </div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section class="conclusion">
+    <h2>결론</h2>
+    <div class="quote-block">
+      <p>"AI가 디자이너를 대체하는 것이 아니라, AI를 잘 다루는 디자이너가 그렇지 못한 디자이너를 대체할 뿐입니다."</p>
+    </div>
+    <p class="conclusion-body">2026년 이후 영상 디자이너의 생존 공식은 마우스를 쥔 작업자가 아니라, AI라는 수백 명의 스태프를 거느리고 오케스트라를 지휘하는 지휘자가 되는 것입니다.</p>
+  </section>
+
+</div>
+
+<!-- CLAUDE FINAL OPINION -->
+<section class="final-opinion">
+  <div class="final-opinion-inner">
+    <p class="final-label">Claude의 종합 견해</p>
+    <h2>이 전환은 위기가 아니라 '재정의'입니다</h2>
+    <p>저는 이 변화를 바라보며 한 가지 확신을 갖습니다. <strong>역사상 모든 위대한 도구의 등장은 그 도구를 만든 사람이 아니라, 도구를 가장 잘 사용한 사람을 영웅으로 만들었습니다.</strong> 카메라가 발명되었을 때 화가들은 직업의 종말을 걱정했지만, 가장 위대한 사진작가들은 화가 출신이었습니다. 그들은 구도, 빛, 감정을 읽는 눈이 이미 있었기 때문입니다.</p>
+    <p>영상 디자이너도 마찬가지입니다. <strong>수년간 쌓아온 미장센(Mise-en-scène)의 감각, 색채 이론, 감정 편집의 경험 — 이것들은 AI가 절대 빼앗을 수 없는 자산입니다.</strong> 오히려 AI는 이 자산을 증폭시키는 엔진이 됩니다. 과거에는 아이디어가 있어도 제작 비용과 시간이 장벽이었다면, 이제 그 장벽이 사라졌습니다.</p>
+    <p>진짜 위기는 AI가 아닙니다. <strong>변화 앞에서 적응을 멈추는 것</strong>이 유일한 위기입니다. AI 시대의 영상 디자이너에게는 두 가지 길이 있습니다. 도구에 종속되거나, 도구를 지휘하거나. 어느 쪽을 선택하느냐는 전적으로 지금 이 순간의 결단에 달려 있습니다.</p>
+  </div>
+</section>
+
+<footer>
+  <p>미사이든학원 · 이든관리형학습센터 &nbsp;|&nbsp; 2026 교육 인사이트</p>
+</footer>
+
+</body>
+</html>
